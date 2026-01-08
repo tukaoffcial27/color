@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6834526241041119" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Color Picker - ChromaLuxe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* TEMA LUXURY (KONSISTEN) */
+        :root {
+            --bg-dark: #050505; --bg-card: #0F0F0F;
+            --text-main: #E6E6E6; --text-muted: #A3A3A3;
+            --border: #262626; --spectrum: linear-gradient(90deg, #FF0055, #FF3300, #00EAFF, #BD00FF);
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-dark); color: var(--text-main);
+            margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 60%);
+        }
+        /* HEADER */
+        header {
+            padding: 20px 5%; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+            background: rgba(5,5,5,0.9); backdrop-filter: blur(10px);
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo span { background: var(--spectrum); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--spectrum); box-shadow: 0 0 15px rgba(0,234,255,0.4); }
+
+        nav { display: flex; gap: 20px; }
+        nav a { color: #888; font-size: 0.9rem; font-weight: 500; transition: 0.3s; text-decoration: none; }
+        nav a:hover { color: #fff; }
+
+        /* TOOL CONTAINER */
+        .tool-container {
+            max-width: 600px; margin: 40px auto; padding: 40px; background: var(--bg-card);
+            border-radius: 20px; border: 1px solid var(--border); text-align: center; flex: 1;
+            width: 90%;
+        }
+        
+        input[type="color"] { width: 100px; height: 100px; border: none; border-radius: 50%; cursor: pointer; background: none; margin-bottom: 20px; transition: transform 0.2s; }
+        input[type="color"]:hover { transform: scale(1.05); }
+
+        .code-display {
+            background: #1A1A1A; padding: 15px; border-radius: 8px; margin-top: 10px;
+            font-family: monospace; border: 1px solid var(--border); color: #FF9900; font-size: 1.1rem;
+        }
+        
+        .instructions {
+            text-align: left; margin-top: 40px; padding-top: 20px; border-top: 1px solid #222;
+        }
+        .instructions h3 { color: #fff; font-size: 1.1rem; }
+        .instructions li { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
+
+        .back-link { display: block; margin-top: 30px; color: var(--text-muted); text-decoration: none; }
+
+        /* FOOTER */
+        footer {
+            text-align: center; padding: 40px 20px; border-top: 1px solid var(--border);
+            color: #666; font-size: 0.85rem; margin-top: auto; background: #020202;
+        }
+        .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; }
+        .footer-links a { color: #666; transition: color 0.3s ease; text-decoration: none; }
+        .footer-links a:hover { color: #fff; }
+
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            nav { display: flex; flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-dot"></div>
+            Chroma<span>Luxe</span>
+        </a>
+        <nav>
+            <a href="hex.html">HEX Converter</a>
+            <a href="picker.html" style="color:#fff;">Color Picker</a>
+            <a href="gradient.html">Gradient Maker</a>
+        </nav>
+    </header>
+
+    <div class="tool-container">
+        <h1 style="color: #FF9900;">Color Picker</h1>
+        <p>Click the circle below to pick any color visually.</p>
+        
+        <input type="color" id="colorInput" value="#FF9900" oninput="updateColor()">
+        
+        <div class="code-display" id="hexVal">#FF9900</div>
+        <div class="code-display" id="rgbVal" style="color: #00EAFF;">rgb(255, 153, 0)</div>
+
+        <div class="instructions">
+            <h3>Usage Instructions:</h3>
+            <ul>
+                <li>Tap the colored circle above to open the native color palette.</li>
+                <li>Select any color from the spectrum.</li>
+                <li>The HEX and RGB codes will update instantly for you to copy.</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div>&copy; 2025 ChromaLuxe Studio. Part of Codenify App Ecosystem.</div>
+    </footer>
+
+    <script>
+        function updateColor() {
+            let hex = document.getElementById('colorInput').value;
+            document.getElementById('hexVal').innerText = hex.toUpperCase();
+            
+            let r = parseInt(hex.substring(1,3), 16);
+            let g = parseInt(hex.substring(3,5), 16);
+            let b = parseInt(hex.substring(5,7), 16);
+            document.getElementById('rgbVal').innerText = `rgb(${r}, ${g}, ${b})`;
+        }
+    </script>
+</body>
+</html>

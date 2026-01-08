@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6834526241041119" crossorigin="anonymous"></script>
+    <meta name="google-site-verification" content="-z9DAPzX-Yzd8HpW-wDcRYLW13maGYRSDCWd1o9ifd8" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>ChromaLuxe Studio | Premium Color Tools for Designers</title>
+    <meta name="description" content="Professional color tools for designers: HEX to RGB converter, Visual Color Picker, and CSS Gradient Maker. Free and mobile-friendly.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- TEMA TRUE LUXURY NEON --- */
+        :root {
+            --bg-dark: #050505; --bg-card: #0F0F0F;
+            --text-main: #E6E6E6; --text-muted: #A3A3A3;
+            --border: #262626; --border-hover: #404040;
+            --spectrum: linear-gradient(90deg, #FF0055, #FF3300, #00EAFF, #BD00FF);
+        }
+
+        * { box-sizing: border-box; text-decoration: none; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark); color: var(--text-main);
+            margin: 0; padding: 0; min-height: 100vh;
+            display: flex; flex-direction: column;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 60%);
+        }
+
+        h1, h2, h3 { color: var(--text-main); font-weight: 600; letter-spacing: -0.02em; margin-top: 0; }
+        p, li { color: var(--text-muted) !important; font-weight: 300; line-height: 1.6; }
+
+        /* --- HEADER DENGAN NAVIGASI --- */
+        header {
+            padding: 20px 5%; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .logo span { background: var(--spectrum); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--spectrum); box-shadow: 0 0 15px rgba(0, 234, 255, 0.4); }
+
+        nav { display: flex; gap: 20px; }
+        nav a { color: #888; font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+
+        /* --- HERO SECTION --- */
+        .hero { text-align: center; padding: 80px 20px 40px 20px; max-width: 800px; margin: 0 auto; }
+        .hero h1 {
+            font-size: 3.5rem; margin-bottom: 20px;
+            background: linear-gradient(to bottom, #ffffff, #aaaaaa);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.15rem; max-width: 600px; margin: 0 auto 40px auto; }
+
+        /* --- GRID MENU --- */
+        .grid-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px; padding: 20px 5%; max-width: 1200px; margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--bg-card); padding: 40px; border-radius: 16px;
+            border: 1px solid var(--border); transition: all 0.4s ease;
+            display: flex; flex-direction: column; position: relative; overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px); border-color: var(--border-hover);
+            background-color: #141414; box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        
+        .icon-box {
+            width: 50px; height: 50px; background: #1A1A1A; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; margin-bottom: 25px; border: 1px solid var(--border);
+        }
+        .icon-hex { color: #FF0055; text-shadow: 0 0 15px rgba(255,0,85,0.4); }
+        .icon-picker { color: #FF9900; text-shadow: 0 0 15px rgba(255,153,0,0.4); }
+        .icon-gradient { color: #00EAFF; text-shadow: 0 0 15px rgba(0,234,255,0.4); }
+
+        .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+        .card p { font-size: 0.95rem; margin: 0; transition: color 0.3s; }
+
+        /* --- SEO CONTENT SECTION (Baru) --- */
+        .seo-content {
+            max-width: 900px; margin: 60px auto; padding: 40px 20px;
+            background: #0a0a0a; border-top: 1px solid var(--border);
+        }
+        .seo-content h2 { color: #fff; font-size: 2rem; margin-bottom: 20px; }
+        .seo-content h3 { color: #E6E6E6; margin-top: 30px; font-size: 1.3rem; }
+        .seo-content ul { padding-left: 20px; margin-bottom: 20px; }
+        .seo-content li { margin-bottom: 10px; color: var(--text-muted); }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center; padding: 50px 20px; border-top: 1px solid var(--border);
+            color: #666; font-size: 0.85rem; margin-top: auto; background: #020202;
+        }
+        .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; }
+        .footer-links a { color: #666; transition: color 0.3s ease; }
+        .footer-links a:hover { color: #fff; }
+
+        /* --- MOBILE RESPONSIVE FIX --- */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 15px; }
+            nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .hero h1 { font-size: 2.2rem; }
+            .grid-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-dot"></div>
+            Chroma<span>Luxe</span>
+        </a>
+        <nav>
+            <a href="hex.html">HEX Converter</a>
+            <a href="picker.html">Color Picker</a>
+            <a href="gradient.html">Gradient Maker</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Master Your Colors</h1>
+        <p>The ultimate color toolkit for digital artists and designers. Convert, generate, and explore palettes with professional precision.</p>
+    </div>
+
+    <div class="grid-container">
+        <a href="hex.html" class="card">
+            <div class="icon-box icon-hex">#</div>
+            <h3>HEX to RGB Converter</h3>
+            <p>Translate web colors (HEX) to screen colors (RGB) and vice versa instantly.</p>
+        </a>
+
+        <a href="picker.html" class="card">
+            <div class="icon-box icon-picker">🎨</div>
+            <h3>Visual Color Picker</h3>
+            <p>Pick the perfect shade from a visual spectrum and get codes for CSS & HEX.</p>
+        </a>
+
+        <a href="gradient.html" class="card">
+            <div class="icon-box icon-gradient">✨</div>
+            <h3>CSS Gradient Maker</h3>
+            <p>Create stunning background gradients and copy the CSS code with one click.</p>
+        </a>
+    </div>
+
+    <section class="seo-content">
+        <h2>Why Use ChromaLuxe Studio?</h2>
+        <p>ChromaLuxe is a free, professional-grade suite of color tools designed for web developers, graphic designers, and digital artists. We focus on providing accurate color values and a distraction-free "dark mode" interface.</p>
+        
+        <h3>Our Core Tools</h3>
+        <ul>
+            <li><strong>HEX to RGB Converter:</strong> Essential for translating web design codes into software-friendly RGB formats.</li>
+            <li><strong>Visual Color Picker:</strong> A precise instrument to find the exact shade you need visually.</li>
+            <li><strong>CSS Gradient Generator:</strong> Create modern, smooth gradients for your website backgrounds without writing complex code manually.</li>
+        </ul>
+        
+        <h3>Mobile Friendly & Fast</h3>
+        <p>All our tools are optimized for mobile devices, ensuring you can pick colors and generate codes on the go.</p>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div>
+            &copy; 2025 ChromaLuxe Studio. Part of Codenify App Ecosystem.
+        </div>
+    </footer>
+
+</body>
+</html>
